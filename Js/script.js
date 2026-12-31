@@ -18,11 +18,36 @@ const setMenu=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expande
 menu.onclick=()=>setMenu(!nav.classList.contains("open"));
 nav.onclick=e=>{if(e.target.tagName==="A")setMenu(false)};
 $("#theme").onclick=e=>{const l=document.body.classList.toggle("light");e.target.textContent=l?"Dark mode":"Light mode"};
-$("#form").onsubmit=e=>{e.preventDefault();const f=e.target,s=$("#status"),bad=[...f.elements].find(i=>i.name&&(!i.value.trim()||!i.checkValidity()));
-if(bad){s.textContent="Enter a valid "+bad.name+".";bad.focus();return}
-if(!LINKS.email){s.textContent="Message not sent: the site’s email address has not been set up yet.";return}
-const d=new FormData(f);location.href=`mailto:${LINKS.email}?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(d.get("message")+"\n\n"+d.get("name")+" ("+d.get("email")+")")}`;
-s.textContent="Your email app should open. Press send there to deliver the message."};
+$("#form").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target,
+    s = $("#status"),
+    btn = f.querySelector("button"),
+    bad = [...f.elements].find(
+      (i) => i.name && (!i.value.trim() || !i.checkValidity()),
+    );
+  if (bad) {
+    s.textContent = "Enter a valid " + bad.name + ".";
+    bad.focus();
+    return;
+  }
+  btn.disabled = true;
+  s.textContent = "Sending...";
+  try {
+    const res = await fetch(f.action, {
+      method: "POST",
+      body: new FormData(f),
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) throw new Error(res.status);
+    f.reset();
+    s.textContent = "Message sent. Thank you!";
+  } catch {
+    s.textContent = "Message not sent. Please use the Email me link instead.";
+  } finally {
+    btn.disabled = false;
+  }
+};
 $("#year").textContent=new Date().getFullYear();
 addEventListener("load",()=>$("#loader").classList.add("done"));
 addEventListener("scroll",()=>$("#top").classList.toggle("show",scrollY>500),{passive:true});
