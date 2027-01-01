@@ -374,8 +374,8 @@ Object.entries(LINKS).forEach(([key, value]) => {
   );
   const copyButton = el("button", {
     type: "button",
-    className: isEmail ? "copy-button copy-button--email" : "copy-button",
-    textContent: isEmail ? "Copy email" : "⧉",
+    className: "copy-button",
+    textContent: "⧉",
     "aria-label": `Copy ${label}`,
     title: `Copy ${label}`,
     "data-copy": value,

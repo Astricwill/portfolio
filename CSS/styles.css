@@ -1465,10 +1465,6 @@ img {
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
-.contact-card--email {
-  grid-template-columns: 44px minmax(0, 1fr);
-}
-
 .contact-card--phone {
   grid-template-columns: 44px minmax(0, 1fr);
 }
@@ -1546,16 +1542,6 @@ img {
   border-color: var(--color-accent);
   background: rgba(var(--color-accent-rgb), .12);
   color: var(--color-accent-text);
-}
-
-.copy-button--email {
-  grid-column: 2;
-  justify-self: start;
-  width: auto;
-  min-width: 44px;
-  padding-inline: .8rem;
-  font-size: .75rem;
-  white-space: nowrap;
 }
 
 .copy-status {
@@ -2131,7 +2117,7 @@ dialog > .button {
   }
 
   .contact-card--email {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 40px minmax(0, 1fr) 44px;
   }
 
   .contact-card--phone {
