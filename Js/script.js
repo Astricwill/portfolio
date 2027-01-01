@@ -368,15 +368,6 @@ Object.entries(LINKS).forEach(([key, value]) => {
       ? { target: "_blank", rel: "noopener noreferrer" }
       : {}),
   });
-  const copyButton = el("button", {
-    type: "button",
-    className: isEmail ? "copy-button copy-button--email" : "copy-button",
-    textContent: isEmail ? "Copy email" : "⧉",
-    "aria-label": `Copy ${label}`,
-    title: `Copy ${label}`,
-    "data-copy": value,
-    "data-copy-label": label,
-  });
   const details = el("div", { className: "contact-details" },
     el("p", { className: "eyebrow", textContent: label }),
     anchor,
@@ -385,21 +376,19 @@ Object.entries(LINKS).forEach(([key, value]) => {
     ? el("article", { className: "contact-card contact-card--email" },
       el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
       details,
-      el("div", { className: "contact-card-actions" },
-        copyButton,
-        el("a", {
-          className: "gmail-link",
-          href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(value)}&su=${encodeURIComponent(portfolioMailSubject)}`,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          textContent: "Open in Gmail",
-        }),
-      ),
     )
     : el("article", { className: "contact-card" },
       el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
       details,
-      copyButton,
+      el("button", {
+        type: "button",
+        className: "copy-button",
+        textContent: "⧉",
+        "aria-label": `Copy ${label}`,
+        title: `Copy ${label}`,
+        "data-copy": value,
+        "data-copy-label": label,
+      }),
     );
   $("#contactCards").append(card);
 });
