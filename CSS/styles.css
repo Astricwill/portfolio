@@ -157,11 +157,11 @@ img {
   z-index: 50;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: min(1240px, calc(100% - 48px));
-  min-height: 72px;
-  padding: .65rem .8rem .65rem 1.15rem;
+  justify-content: center;
+  gap: clamp(.8rem, 2vw, 1.5rem);
+  width: min(920px, calc(100% - 48px));
+  min-height: 62px;
+  padding: .45rem .9rem;
   transform: translateX(-50%);
   border: 1px solid var(--color-line);
   border-radius: 999px;
@@ -182,7 +182,7 @@ img {
 
 .brand-mark {
   display: grid;
-  width: 40px;
+  width: 36px;
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
@@ -194,17 +194,18 @@ img {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(.55rem, 1.3vw, 1.1rem);
+  justify-content: center;
+  gap: clamp(.35rem, .8vw, .75rem);
 }
 
 .site-nav a,
 .site-nav button {
   position: relative;
   display: inline-flex;
-  min-height: 42px;
+  min-height: 38px;
   align-items: center;
   justify-content: center;
-  padding: .55rem .65rem;
+  padding: .45rem .55rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -242,8 +243,8 @@ img {
 }
 
 .site-nav .nav-cv {
-  min-height: 44px;
-  padding-inline: 1rem;
+  min-height: 38px;
+  padding-inline: .8rem;
   background: var(--color-accent-strong);
   color: var(--color-button-text);
 }
@@ -253,8 +254,8 @@ img {
 }
 
 #theme {
-  width: 42px;
-  min-width: 42px;
+  width: 38px;
+  min-width: 38px;
   padding: 0;
   border: 1px solid var(--color-line);
   background: var(--color-card);
@@ -1806,7 +1807,7 @@ dialog > .button {
 
 @media (max-width: 1050px) {
   .site-header {
-    width: calc(100% - 32px);
+    width: min(920px, calc(100% - 32px));
   }
 
   .site-nav {
@@ -1837,6 +1838,8 @@ dialog > .button {
   .site-header {
     top: 12px;
     min-height: 64px;
+    justify-content: space-between;
+    width: calc(100% - 24px);
     padding: .55rem .65rem .55rem 1rem;
   }
 
