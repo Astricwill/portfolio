@@ -372,23 +372,25 @@ Object.entries(LINKS).forEach(([key, value]) => {
     el("p", { className: "eyebrow", textContent: label }),
     anchor,
   );
+  const copyButton = el("button", {
+    type: "button",
+    className: isEmail ? "copy-button copy-button--email" : "copy-button",
+    textContent: isEmail ? "Copy email" : "⧉",
+    "aria-label": `Copy ${label}`,
+    title: `Copy ${label}`,
+    "data-copy": value,
+    "data-copy-label": label,
+  });
   const card = isEmail
     ? el("article", { className: "contact-card contact-card--email" },
       el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
       details,
+      copyButton,
     )
     : el("article", { className: "contact-card" },
       el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
       details,
-      el("button", {
-        type: "button",
-        className: "copy-button",
-        textContent: "⧉",
-        "aria-label": `Copy ${label}`,
-        title: `Copy ${label}`,
-        "data-copy": value,
-        "data-copy-label": label,
-      }),
+      ...(isWhatsApp ? [copyButton] : []),
     );
   $("#contactCards").append(card);
 });
