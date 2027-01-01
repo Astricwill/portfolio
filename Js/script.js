@@ -332,7 +332,11 @@ addEventListener("resize", () => {
 
 $("#theme").addEventListener("click", event => {
   const light = document.body.classList.toggle("light");
-  event.currentTarget.textContent = light ? "Dark mode" : "Light mode";
+  const button = event.currentTarget;
+  const label = light ? "Switch to dark mode" : "Switch to light mode";
+  button.textContent = light ? "🌙" : "☀️";
+  button.setAttribute("aria-label", label);
+  button.title = label;
 });
 
 $("#form").addEventListener("submit", async event => {
