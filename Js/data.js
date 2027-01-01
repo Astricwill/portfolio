@@ -1,5 +1,8 @@
 const LINKS = {
   email: "godswilljani@gmail.com",
+  phone: "+234 8167797571",
+  phoneAlternate: "+234 8053115441",
+  whatsapp: "+234 8167797571",
   linkedin: "https://linkedin.com/in/godswill-james",
   github: "https://github.com/Astricwill",
 };

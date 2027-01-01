@@ -295,20 +295,47 @@ interestDeck.addEventListener("click", event => {
   }, { once: true });
 });
 
-const contactLabels = { email: "Email", linkedin: "LinkedIn", github: "GitHub" };
-const contactIcons = { email: "@", linkedin: "in", github: "GH" };
+const contactLabels = {
+  email: "Email",
+  phone: "Phone",
+  phoneAlternate: "Phone (alternate)",
+  whatsapp: "WhatsApp",
+  linkedin: "LinkedIn",
+  github: "GitHub",
+};
+const contactIcons = {
+  email: "@",
+  phone: "TEL",
+  phoneAlternate: "TEL",
+  whatsapp: "WA",
+  linkedin: "in",
+  github: "GH",
+};
 const portfolioMailSubject = "Portfolio enquiry";
 const mailtoUrl = email => `mailto:${email}?subject=${encodeURIComponent(portfolioMailSubject)}`;
 Object.entries(LINKS).forEach(([key, value]) => {
   const label = contactLabels[key];
   if (!label || !value) return;
   const isEmail = key === "email";
-  const href = isEmail ? mailtoUrl(value) : value;
-  const displayValue = key === "email" ? value : value.replace(/^https?:\/\//, "");
+  const isTelephone = key === "phone" || key === "phoneAlternate";
+  const isWhatsApp = key === "whatsapp";
+  const telephoneNumber = value.replace(/[^\d+]/g, "");
+  const href = isEmail
+    ? mailtoUrl(value)
+    : isTelephone
+      ? `tel:${telephoneNumber}`
+      : isWhatsApp
+        ? `https://wa.me/${value.replace(/\D/g, "")}`
+        : value;
+  const displayValue = ["email", "phone", "phoneAlternate", "whatsapp"].includes(key)
+    ? value
+    : value.replace(/^https?:\/\//, "");
   const anchor = el("a", {
     href,
     textContent: displayValue,
-    ...(key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" }),
+    ...(["linkedin", "github", "whatsapp"].includes(key)
+      ? { target: "_blank", rel: "noopener noreferrer" }
+      : {}),
   });
   const copyButton = el("button", {
     type: "button",
