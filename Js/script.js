@@ -297,32 +297,52 @@ interestDeck.addEventListener("click", event => {
 
 const contactLabels = { email: "Email", linkedin: "LinkedIn", github: "GitHub" };
 const contactIcons = { email: "@", linkedin: "in", github: "GH" };
+const portfolioMailSubject = "Portfolio enquiry";
+const mailtoUrl = email => `mailto:${email}?subject=${encodeURIComponent(portfolioMailSubject)}`;
 Object.entries(LINKS).forEach(([key, value]) => {
   const label = contactLabels[key];
   if (!label || !value) return;
-  const href = key === "email" ? `mailto:${value}` : value;
+  const isEmail = key === "email";
+  const href = isEmail ? mailtoUrl(value) : value;
   const displayValue = key === "email" ? value : value.replace(/^https?:\/\//, "");
   const anchor = el("a", {
     href,
     textContent: displayValue,
     ...(key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" }),
   });
-  const card = el("article", { className: "contact-card" },
-    el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
-    el("div", { className: "contact-details" },
-      el("p", { className: "eyebrow", textContent: label }),
-      anchor,
-    ),
-    el("button", {
-      type: "button",
-      className: "copy-button",
-      textContent: "⧉",
-      "aria-label": `Copy ${label}`,
-      title: `Copy ${label}`,
-      "data-copy": value,
-      "data-copy-label": label,
-    }),
+  const copyButton = el("button", {
+    type: "button",
+    className: isEmail ? "copy-button copy-button--email" : "copy-button",
+    textContent: isEmail ? "Copy email" : "⧉",
+    "aria-label": `Copy ${label}`,
+    title: `Copy ${label}`,
+    "data-copy": value,
+    "data-copy-label": label,
+  });
+  const details = el("div", { className: "contact-details" },
+    el("p", { className: "eyebrow", textContent: label }),
+    anchor,
   );
+  const card = isEmail
+    ? el("article", { className: "contact-card contact-card--email" },
+      el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
+      details,
+      el("div", { className: "contact-card-actions" },
+        copyButton,
+        el("a", {
+          className: "gmail-link",
+          href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(value)}&su=${encodeURIComponent(portfolioMailSubject)}`,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          textContent: "Open in Gmail",
+        }),
+      ),
+    )
+    : el("article", { className: "contact-card" },
+      el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
+      details,
+      copyButton,
+    );
   $("#contactCards").append(card);
 });
 
@@ -332,9 +352,13 @@ $("#contactCards").addEventListener("click", async event => {
   const status = $("#copyStatus");
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
-    status.textContent = `Copied ${button.dataset.copyLabel}.`;
+    status.textContent = button.dataset.copyLabel === "Email"
+      ? "Copied"
+      : `Copied ${button.dataset.copyLabel}.`;
   } catch {
-    status.textContent = `Could not copy ${button.dataset.copyLabel}. You can select and copy it from the card.`;
+    status.textContent = button.dataset.copyLabel === "Email"
+      ? "Could not copy email. Select the address and copy it manually."
+      : `Could not copy ${button.dataset.copyLabel}. You can select and copy it from the card.`;
   }
 });
 
@@ -345,7 +369,7 @@ $$("[data-link]").forEach(anchor => {
     anchor.hidden = true;
     return;
   }
-  anchor.href = key === "email" ? `mailto:${value}` : value;
+  anchor.href = key === "email" ? mailtoUrl(value) : value;
   if (key !== "email") {
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";

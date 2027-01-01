@@ -1464,6 +1464,18 @@ img {
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
+.contact-card--email {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+
+.contact-card-actions {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .2rem;
+}
+
 .contact-card:hover,
 .contact-card:focus-within {
   transform: translateX(4px);
@@ -1522,6 +1534,35 @@ img {
   border-color: var(--color-accent);
   background: rgba(var(--color-accent-rgb), .12);
   color: var(--color-accent-text);
+}
+
+.copy-button--email {
+  width: auto;
+  min-width: 44px;
+  padding-inline: .8rem;
+  font-size: .75rem;
+  white-space: nowrap;
+}
+
+.contact-card .gmail-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem .8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 13px;
+  color: var(--color-accent-secondary-strong);
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.gmail-link:hover,
+.gmail-link:focus-visible {
+  border-color: var(--color-accent);
+  background: rgba(var(--color-accent-rgb), .1);
 }
 
 .copy-status {
@@ -2092,6 +2133,10 @@ dialog > .button {
     grid-template-columns: 40px minmax(0, 1fr) 44px;
     gap: .65rem;
     padding: .8rem;
+  }
+
+  .contact-card--email {
+    grid-template-columns: 40px minmax(0, 1fr);
   }
 
   .contact-icon {

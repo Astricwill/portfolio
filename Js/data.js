@@ -1,10 +1,8 @@
-// EDIT THIS FILE to update your content.
 const LINKS = {
   email: "godswilljani@gmail.com",
   linkedin: "https://linkedin.com/in/godswill-james",
   github: "https://github.com/Astricwill",
-}; // e.g. email:"you@example.com", github:"https://github.com/you"
-// cat: data | ai | web. Add image:"assets/x.jpg", github:"url", demo:"url". hidden:true hides a card.
+};
 const PROJECTS = [
   {
     title: "Credit Risk & Loan Default Predictor",
