@@ -253,6 +253,41 @@ $("#certGrid").append(...CERTS.map(certificate => {
   ));
 });
 
+const interestDeck = $("#interestDeck");
+let interestCards = $$(".interest-card", interestDeck);
+let interestDeckBusy = false;
+function arrangeInterestDeck() {
+  interestCards.forEach((card, index) => {
+    card.classList.remove("is-front", "is-behind-one", "is-behind-two", "is-tossing");
+    card.classList.add(index === 0 ? "is-front" : index === 1 ? "is-behind-one" : "is-behind-two");
+    card.setAttribute("aria-hidden", String(index !== 0));
+    card.tabIndex = index === 0 ? 0 : -1;
+  });
+}
+function rotateInterestDeck() {
+  const tossed = interestCards.shift();
+  interestCards.push(tossed);
+  arrangeInterestDeck();
+  interestCards[0].focus({ preventScroll: true });
+  $("#interestStatus").textContent = `${interestCards[0].querySelector("strong").textContent} is now the top card.`;
+}
+arrangeInterestDeck();
+interestDeck.addEventListener("click", event => {
+  const card = event.target.closest(".interest-card");
+  if (!card || card !== interestCards[0] || interestDeckBusy) return;
+  if (calm) {
+    rotateInterestDeck();
+    return;
+  }
+  interestDeckBusy = true;
+  card.classList.add("is-tossing");
+  card.addEventListener("animationend", animationEvent => {
+    if (animationEvent.animationName !== "interest-toss") return;
+    rotateInterestDeck();
+    interestDeckBusy = false;
+  }, { once: true });
+});
+
 const contactLabels = { email: "Email", linkedin: "LinkedIn", github: "GitHub" };
 Object.entries(LINKS).forEach(([key, value]) => {
   const label = contactLabels[key];

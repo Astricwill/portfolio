@@ -68,21 +68,54 @@
     </section>
 
     <section id="about" class="page-section content-width">
-      <div class="section-heading">
-        <p class="eyebrow">01 / About</p>
-        <h2>About <span>me.</span></h2>
-      </div>
-      <div class="about-layout">
+      <article class="about-card" aria-labelledby="about-title">
+        <header class="about-card-header">
+          <img class="about-avatar" src="assets/images/Godswill's Professional Image.png" alt="Godswill James">
+          <div class="about-header-main">
+            <p class="eyebrow">01 / About me</p>
+            <div class="about-name-row">
+              <h2 id="about-title">Godswill James</h2>
+              <span class="about-accent-icon" aria-hidden="true"></span>
+            </div>
+            <dl id="stats" class="stats-grid" aria-label="Portfolio at a glance"></dl>
+          </div>
+        </header>
         <div class="about-copy">
-          <p class="about-lead">I hold a B.Sc. in Computer Science and work across data analysis, machine learning, AI and software development.</p>
-          <p>I like starting from a real problem: detecting missing safety gear, estimating loan default risk or making sense of spending. Then I build a working project around it.</p>
-          <p>My goal is a role where I can turn data into decisions and ideas into useful software.</p>
+          <p>I hold a <strong>B.Sc. in Computer Science</strong> and work across <strong>data analysis, machine learning, AI and software development.</strong></p>
+          <p>I like starting from a <strong>real problem</strong>: detecting missing safety gear, estimating loan default risk or making sense of spending. Then I build a working project around it.</p>
+          <p>My goal is a role where I can turn <strong>data into decisions</strong> and ideas into useful software.</p>
         </div>
-        <aside class="about-facts" aria-label="Portfolio at a glance">
-          <p class="eyebrow">At a glance</p>
-          <dl id="stats" class="stats-grid"></dl>
-        </aside>
-      </div>
+        <div class="about-bottom">
+          <div class="currently">
+            <h3 class="eyebrow">Currently</h3>
+            <div class="current-items">
+              <article class="current-item">
+                <span class="current-icon" aria-hidden="true">↗</span>
+                <div><h4>Open to opportunities</h4><p>Looking for a role where data informs decisions and ideas become useful software.</p></div>
+              </article>
+              <article class="current-item">
+                <span class="current-icon" aria-hidden="true">⌘</span>
+                <div><h4>Working across data and AI</h4><p>Data analysis, machine learning, AI and software development.</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="interest-area">
+            <h3 class="eyebrow">Areas I work in</h3>
+            <div id="interestDeck" class="interest-deck" role="group" aria-label="Areas I work in">
+              <button class="interest-card" type="button" aria-label="Data analysis. Activate to cycle areas.">
+                <span class="interest-index">01</span><strong>Data analysis</strong><span>Turning data into decisions.</span>
+              </button>
+              <button class="interest-card" type="button" aria-label="Machine learning. Activate to cycle areas." tabindex="-1" aria-hidden="true">
+                <span class="interest-index">02</span><strong>Machine learning</strong><span>Building practical tools from data.</span>
+              </button>
+              <button class="interest-card" type="button" aria-label="AI and software development. Activate to cycle areas." tabindex="-1" aria-hidden="true">
+                <span class="interest-index">03</span><strong>AI &amp; software</strong><span>Developing useful software.</span>
+              </button>
+            </div>
+            <p id="interestStatus" class="visually-hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
       <div class="skill-catalogue">
         <div class="catalogue-heading">
           <p class="eyebrow">My toolkit</p>
