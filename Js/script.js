@@ -313,19 +313,27 @@ const contactIcons = {
 };
 const portfolioMailSubject = "Portfolio enquiry";
 const mailtoUrl = email => `mailto:${email}?subject=${encodeURIComponent(portfolioMailSubject)}`;
-Object.entries(LINKS).forEach(([key, value]) => {
+const contactEntries = Object.entries(LINKS).flatMap(([key, value]) => (
+  key === "phone" && Array.isArray(value)
+    ? value.map((number, index) => [index === 0 ? "phone" : "phoneAlternate", number])
+    : [[key, value]]
+));
+contactEntries.forEach(([key, value]) => {
   const label = contactLabels[key];
   if (!label || !value) return;
   const isEmail = key === "email";
   const isTelephone = key === "phone" || key === "phoneAlternate";
   const isWhatsApp = key === "whatsapp";
-  const telephoneNumber = value.replace(/[^\d+]/g, "");
+  const phoneDigits = isTelephone || isWhatsApp ? value.replace(/\D/g, "") : "";
+  const internationalPhoneDigits = phoneDigits.startsWith("0")
+    ? `234${phoneDigits.slice(1)}`
+    : phoneDigits;
   const href = isEmail
     ? mailtoUrl(value)
     : isTelephone
-      ? `tel:${telephoneNumber}`
+      ? `tel:+${internationalPhoneDigits}`
       : isWhatsApp
-        ? `https://wa.me/${value.replace(/\D/g, "")}`
+        ? `https://wa.me/${internationalPhoneDigits}`
         : value;
   const displayValue = ["email", "phone", "phoneAlternate", "whatsapp"].includes(key)
     ? value
