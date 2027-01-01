@@ -121,8 +121,7 @@
           <p class="eyebrow">My toolkit</p>
           <h2>Technical <span>skills.</span></h2>
         </div>
-        <div id="skillTabs" class="filter-tabs" aria-label="Skill categories"></div>
-        <ul id="skillList" class="skill-grid"></ul>
+        <div id="skillCategories" class="skill-category-grid" aria-label="Skills by category"></div>
       </div>
     </section>
 
@@ -190,26 +189,31 @@
     </section>
 
     <section id="contact" class="page-section contact-section content-width">
-      <div class="contact-heading">
-        <p class="eyebrow">05 / Contact</p>
-        <h2>Let’s <span>Talk.</span></h2>
-        <p>Have a role or project in mind? Send me a message.</p>
-      </div>
-      <div id="contactCards" class="contact-grid"></div>
-      <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
-      <div class="contact-form-layout">
-        <div>
-          <p class="eyebrow">Send a message</p>
-          <h3>Let’s connect.</h3>
+      <div class="contact-layout">
+        <div class="contact-main">
+          <div class="contact-heading">
+            <p class="eyebrow">05 / Contact</p>
+            <h2>Let’s <span>Talk.</span></h2>
+            <p>Have a role or project in mind? Send me a message.</p>
+            <div class="contact-actions">
+              <a class="button button-primary" data-link="email">Email me <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="#projects">View projects <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <form id="form" action="https://formspree.io/f/xwlbznnd" method="POST" novalidate>
+            <p class="eyebrow">Send a message</p>
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Subject<input name="subject" required></label>
+            <label>Message<textarea name="message" rows="5" required></textarea></label>
+            <button class="button button-primary" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+            <p id="status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <form id="form" action="https://formspree.io/f/xwlbznnd" method="POST" novalidate>
-          <label>Name<input name="name" autocomplete="name" required></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required></label>
-          <label>Subject<input name="subject" required></label>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <button class="button button-primary" type="submit">Send Message <span aria-hidden="true">↗</span></button>
-          <p id="status" role="status" aria-live="polite"></p>
-        </form>
+        <aside class="contact-aside" aria-label="Contact details">
+          <div id="contactCards" class="contact-card-stack"></div>
+          <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+        </aside>
       </div>
     </section>
   </main>

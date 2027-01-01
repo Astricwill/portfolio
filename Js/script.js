@@ -228,9 +228,16 @@ tabs($("#filters"), [
   ["web", "Web Development"],
 ], renderProjects);
 
-tabs($("#skillTabs"), Object.keys(SKILLS).map(category => [category, category]), category => {
-  $("#skillList").replaceChildren(...SKILLS[category].map(skill => el("li", { textContent: skill })));
-});
+$("#skillCategories").append(...Object.entries(SKILLS).map(([category, skills]) => {
+  const heading = el("h3", {},
+    el("span", { className: "skill-category-icon", "aria-hidden": "true" }),
+    el("span", { textContent: category }),
+  );
+  const tags = el("ul", { className: "skill-tags" },
+    ...skills.map(skill => el("li", { textContent: skill })),
+  );
+  return el("article", { className: "skill-category-card" }, heading, tags);
+}));
 
 $("#certGrid").append(...CERTS.map(certificate => {
   const content = el("div", { className: "certificate-content" },
@@ -289,6 +296,7 @@ interestDeck.addEventListener("click", event => {
 });
 
 const contactLabels = { email: "Email", linkedin: "LinkedIn", github: "GitHub" };
+const contactIcons = { email: "@", linkedin: "in", github: "GH" };
 Object.entries(LINKS).forEach(([key, value]) => {
   const label = contactLabels[key];
   if (!label || !value) return;
@@ -300,12 +308,17 @@ Object.entries(LINKS).forEach(([key, value]) => {
     ...(key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" }),
   });
   const card = el("article", { className: "contact-card" },
-    el("p", { className: "eyebrow", textContent: label }),
-    anchor,
+    el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons[key] }),
+    el("div", { className: "contact-details" },
+      el("p", { className: "eyebrow", textContent: label }),
+      anchor,
+    ),
     el("button", {
       type: "button",
       className: "copy-button",
-      textContent: "Copy",
+      textContent: "⧉",
+      "aria-label": `Copy ${label}`,
+      title: `Copy ${label}`,
       "data-copy": value,
       "data-copy-label": label,
     }),
