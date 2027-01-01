@@ -470,7 +470,12 @@ $("#form").addEventListener("submit", async event => {
 });
 
 $("#year").textContent = new Date().getFullYear();
-addEventListener("load", () => $("#loader").classList.add("is-done"));
+const hideLoader = () => $("#loader").classList.add("is-done");
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", hideLoader, { once: true });
+} else {
+  hideLoader();
+}
 
 const progress = $("#scroll-progress");
 const navSections = $$('nav a[href^="#"]', nav)
