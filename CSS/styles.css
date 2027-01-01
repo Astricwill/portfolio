@@ -609,22 +609,29 @@ img {
 
 .about-copy {
   max-width: 720px;
-  padding: .3rem 0 .3rem clamp(1.2rem, 3vw, 2rem);
-  border-left: 2px solid var(--color-accent);
+  padding: clamp(1.1rem, 2.5vw, 1.8rem);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--color-accent-rgb), .07), transparent 55%),
+    var(--color-card);
+  box-shadow: 0 18px 48px var(--color-shadow);
 }
 
 .about-copy p {
-  margin-bottom: 1.2rem;
+  margin-bottom: .85rem;
   color: var(--color-muted);
-  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+  font-size: .92rem;
+  line-height: 1.75;
 }
 
 .about-copy .about-lead {
   color: var(--color-text);
-  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-size: 1.08rem;
   font-weight: 600;
   letter-spacing: -.04em;
-  line-height: 1.4;
+  line-height: 1.6;
 }
 
 .about-facts {
@@ -643,8 +650,13 @@ img {
 
 .skill-catalogue {
   margin-top: clamp(3rem, 6vw, 5rem);
-  padding-top: clamp(2rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--color-line);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 0 100%, rgba(var(--color-secondary-rgb), .06), transparent 38%),
+    var(--color-card);
+  box-shadow: 0 18px 48px var(--color-shadow);
 }
 
 .catalogue-heading {
@@ -656,7 +668,7 @@ img {
 }
 
 .catalogue-heading h2 {
-  font-size: clamp(2rem, 4.5vw, 3.7rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   font-weight: 800;
   letter-spacing: -.075em;
   line-height: 1.05;
@@ -731,27 +743,32 @@ img {
 }
 
 #skillTabs {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+#skillTabs button {
+  min-height: 38px;
+  padding: .5rem .8rem;
+  font-size: .72rem;
 }
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: .65rem;
   padding: 0;
   list-style: none;
 }
 
 .skill-grid li {
   display: flex;
-  min-height: 88px;
+  min-height: 68px;
   align-items: center;
-  padding: 1rem;
+  padding: .75rem .85rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: 12px;
   background: var(--color-card);
-  box-shadow: 0 14px 38px var(--color-shadow);
-  font-size: .92rem;
+  font-size: .82rem;
   font-weight: 600;
   transition: transform .22s ease, border-color .22s ease;
 }
@@ -1712,7 +1729,7 @@ dialog > .button {
   }
 
   .about-copy {
-    padding-left: 1rem;
+    padding: 1rem;
   }
 
   .about-facts {
