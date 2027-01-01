@@ -297,8 +297,6 @@ interestDeck.addEventListener("click", event => {
 
 const contactLabels = {
   email: "Email",
-  phone: "Phone",
-  phoneAlternate: "Phone (alternate)",
   whatsapp: "WhatsApp",
   linkedin: "LinkedIn",
   github: "GitHub",
@@ -313,29 +311,54 @@ const contactIcons = {
 };
 const portfolioMailSubject = "Portfolio enquiry";
 const mailtoUrl = email => `mailto:${email}?subject=${encodeURIComponent(portfolioMailSubject)}`;
-const contactEntries = Object.entries(LINKS).flatMap(([key, value]) => (
-  key === "phone" && Array.isArray(value)
-    ? value.map((number, index) => [index === 0 ? "phone" : "phoneAlternate", number])
-    : [[key, value]]
-));
-contactEntries.forEach(([key, value]) => {
+const phoneValues = [
+  ...(Array.isArray(LINKS.phone) ? LINKS.phone : LINKS.phone ? [LINKS.phone] : []),
+  ...(LINKS.phoneAlternate ? [LINKS.phoneAlternate] : []),
+].filter(Boolean);
+let phoneCardRendered = false;
+Object.entries(LINKS).forEach(([key, value]) => {
+  if (key === "phone" || key === "phoneAlternate") {
+    if (phoneCardRendered || !phoneValues.length) return;
+    phoneCardRendered = true;
+    const phoneRows = phoneValues.map((number, index) => {
+      const digits = number.replace(/\D/g, "");
+      const internationalDigits = digits.startsWith("0") ? `234${digits.slice(1)}` : digits;
+      return el("div", { className: "contact-phone-row" },
+        el("a", { href: `tel:+${internationalDigits}`, textContent: number }),
+        el("button", {
+          type: "button",
+          className: "copy-button",
+          textContent: "⧉",
+          "aria-label": `Copy phone number ${index + 1}`,
+          title: `Copy phone number ${index + 1}`,
+          "data-copy": number,
+          "data-copy-label": `Phone ${index + 1}`,
+        }),
+      );
+    });
+    $("#contactCards").append(el("article", { className: "contact-card contact-card--phone" },
+      el("span", { className: "contact-icon", "aria-hidden": "true", textContent: contactIcons.phone }),
+      el("div", { className: "contact-phone-content" },
+        el("p", { className: "eyebrow", textContent: "Phone" }),
+        el("div", { className: "contact-phone-list" }, ...phoneRows),
+      ),
+    ));
+    return;
+  }
   const label = contactLabels[key];
   if (!label || !value) return;
   const isEmail = key === "email";
-  const isTelephone = key === "phone" || key === "phoneAlternate";
   const isWhatsApp = key === "whatsapp";
-  const phoneDigits = isTelephone || isWhatsApp ? value.replace(/\D/g, "") : "";
+  const phoneDigits = isWhatsApp ? value.replace(/\D/g, "") : "";
   const internationalPhoneDigits = phoneDigits.startsWith("0")
     ? `234${phoneDigits.slice(1)}`
     : phoneDigits;
   const href = isEmail
     ? mailtoUrl(value)
-    : isTelephone
-      ? `tel:+${internationalPhoneDigits}`
-      : isWhatsApp
-        ? `https://wa.me/${internationalPhoneDigits}`
-        : value;
-  const displayValue = ["email", "phone", "phoneAlternate", "whatsapp"].includes(key)
+    : isWhatsApp
+      ? `https://wa.me/${internationalPhoneDigits}`
+      : value;
+  const displayValue = ["email", "whatsapp"].includes(key)
     ? value
     : value.replace(/^https?:\/\//, "");
   const anchor = el("a", {

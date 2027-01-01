@@ -1468,6 +1468,25 @@ img {
   grid-template-columns: 44px minmax(0, 1fr);
 }
 
+.contact-card--phone {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+
+.contact-phone-list {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+  margin-top: .2rem;
+}
+
+.contact-phone-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+}
+
 .contact-card-actions {
   display: flex;
   grid-column: 2;
@@ -2136,6 +2155,10 @@ dialog > .button {
   }
 
   .contact-card--email {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .contact-card--phone {
     grid-template-columns: 40px minmax(0, 1fr);
   }
 
