@@ -602,19 +602,43 @@ img {
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
-  gap: clamp(2.5rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+  gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
 }
 
 .about-copy {
-  max-width: 680px;
+  max-width: 720px;
+  padding: .3rem 0 .3rem clamp(1.2rem, 3vw, 2rem);
+  border-left: 2px solid var(--color-accent);
 }
 
 .about-copy p {
   margin-bottom: 1.2rem;
   color: var(--color-muted);
   font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+}
+
+.about-copy .about-lead {
+  color: var(--color-text);
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.4;
+}
+
+.about-facts {
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--color-accent-rgb), .1), transparent 60%),
+    var(--color-card);
+  box-shadow: 0 18px 48px var(--color-shadow);
+}
+
+.about-facts > .eyebrow {
+  margin-bottom: .75rem;
 }
 
 .skill-catalogue {
@@ -644,24 +668,27 @@ img {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
+  grid-template-columns: 1fr;
+  gap: 0;
 }
 
 .stats-grid > div {
   display: flex;
-  min-height: 132px;
-  flex-direction: column-reverse;
+  min-height: 78px;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  padding: 1rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
-  background: var(--color-card);
-  box-shadow: 0 12px 34px var(--color-shadow);
+  gap: 1rem;
+  padding: .85rem .1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.stats-grid > div:last-child {
+  border-bottom: 0;
 }
 
 .stats-grid dd {
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -.07em;
 }
@@ -1580,10 +1607,6 @@ dialog > .button {
     grid-template-columns: 1fr;
   }
 
-  .stats-grid {
-    max-width: 560px;
-  }
-
   .featured-carousel {
     padding-inline: 20px;
   }
@@ -1688,12 +1711,13 @@ dialog > .button {
     font-size: clamp(2.65rem, 13vw, 4.3rem);
   }
 
-  .stats-grid {
-    grid-template-columns: 1fr;
+  .about-copy {
+    padding-left: 1rem;
   }
 
-  .stats-grid > div {
-    min-height: 95px;
+  .about-facts {
+    padding: 1rem;
+    border-radius: 20px;
   }
 
   .skill-grid {
