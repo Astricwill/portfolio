@@ -1,39 +1,207 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Godswill James | Data Analyst, Data Scientist and ML Enthusiast</title>
-<meta name="description" content="Portfolio of Godswill James: data analysis, machine learning and Python projects.">
-<meta property="og:title" content="Godswill James | Portfolio">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="CSS/styles.css"></head><body>
-<div id="loader" aria-hidden="true"><i></i></div><div id="glow" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="logo" href="#home">Godswill James</a>
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-<a class="btn" href="assets/CV/Godswill_James_CV.pdf" download>Download CV</a><button id="theme" type="button">Light mode</button></nav></header>
-<main id="main">
-<section id="home" class="hero"><canvas id="net" aria-hidden="true"></canvas>
-<div><p class="avail"><b></b>Open to Opportunities</p><h1>Building Intelligent Solutions Through Data &amp; Technology</h1>
-<p>I’m Godswill James, a <span id="typed">Data Analyst</span>. I turn data and ideas into practical tools with Python and machine learning.</p>
-<a class="btn" href="#projects">Explore My Work</a> <a class="btn ghost" href="#contact">Let’s Connect</a></div>
-<figure class="photo"><img src="assets/images/godswill.jpg" alt="Godswill James"></figure></section>
-<section id="about"><h2>About me</h2><div>
-<p>I hold a B.Sc. in Computer Science and work across data analysis, machine learning, AI and software development.</p>
-<p>I like starting from a real problem: detecting missing safety gear, estimating loan default risk or making sense of spending. Then I build a working project around it.</p>
-<p>My goal is a role where I can turn data into decisions and ideas into useful software.</p></div>
-<dl id="stats"></dl></section>
-<section id="skills"><h2>Technical skills</h2><div class="tabs" id="skillTabs"></div><ul id="skillList" class="chips"></ul></section>
-<section id="projects"><h2>Featured projects</h2><div class="tabs" id="filters"></div><div id="grid" class="grid"></div></section>
-<section id="experience"><h2>Experience and education</h2><ol class="line">
-<li><h3>B.Sc. Computer Science</h3><p>Topfaith University, Nigeria, 2022–2026</p></li>
-<li><h3>SIWES Trainee, NCAIR (NITDA)</h3><p>2025. Data handling support, project documentation and basic application support.</p></li>
-<li><h3>Training at NCAIR (NITDA)</h3><p>Python Programming, Data Science and UI/UX Design.</p></li></ol></section>
-<section id="certs"><h2>Certifications</h2><div id="certGrid" class="grid"></div></section>
-<section id="contact"><h2>Let’s connect</h2><div class="two"><div><p>Have a role or project in mind? Send me a message.</p>
-<p><a data-link="email">Email me</a></p><p><a data-link="linkedin">LinkedIn</a></p><p><a data-link="github">GitHub</a></p></div>
-<form id="form" action="https://formspree.io/f/xwlbznnd" method="POST" novalidate><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Subject<input name="subject" required></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Send Message</button><p id="status" role="status"></p></form></div></section></main>
-<footer><p><strong>Godswill James</strong><br>Turning data and ideas into practical solutions.</p><p><a href="#about">About</a> <a href="#projects">Projects</a> <a href="#contact">Contact</a> <a data-link="linkedin">LinkedIn</a> <a data-link="github">GitHub</a></p><p>© <span id="year"></span> Godswill Anietie James</p></footer>
-<aside class="social" aria-label="Social links"><a data-link="github">GH</a><a data-link="linkedin">in</a><a data-link="email">@</a></aside>
-<a id="top" href="#home" aria-label="Back to top">↑</a>
-<dialog id="modal" aria-labelledby="mTitle"><div id="mBody"></div><button class="btn" id="close">Close</button></dialog>
-<script src="Js/data.js"></script><script src="Js/script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Godswill James | Data Analyst, Data Scientist and ML Enthusiast</title>
+  <meta name="description" content="Portfolio of Godswill James: data analysis, machine learning and Python projects.">
+  <meta property="og:title" content="Godswill James | Portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="loader" aria-hidden="true"><i></i></div>
+  <div id="glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Godswill James, home">
+      <span class="brand-mark" aria-hidden="true">GJ</span>
+      <span>Godswill James</span>
+    </a>
+    <button id="menu" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cv" href="assets/CV/Godswill_James_CV.pdf" download>Download CV</a>
+      <button id="theme" type="button">Light mode</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-layout content-width">
+        <div class="hero-copy">
+          <p class="eyebrow availability"><span class="availability-dot"></span>Open to Opportunities</p>
+          <p class="hero-kicker">Data analysis / machine learning / software</p>
+          <h1>Building <span>Intelligent Solutions</span> Through Data &amp; Technology</h1>
+          <p class="hero-intro">I’m Godswill James, a <span id="typed">Data Analyst</span>. I turn data and ideas into practical tools with Python and machine learning.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore My Work <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="#contact">Let’s Connect</a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="assets/images/godswill.jpg" alt="Godswill James">
+          </div>
+          <figcaption><span class="portrait-initials">GJ</span><span>Godswill James</span></figcaption>
+        </figure>
+      </div>
+      <div class="data-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>DATA • MACHINE LEARNING</span><span>DATA • MACHINE LEARNING</span>
+          <span>DATA • MACHINE LEARNING</span><span>DATA • MACHINE LEARNING</span>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#about"><span></span>Scroll to explore</a>
+    </section>
+
+    <section id="about" class="page-section content-width">
+      <div class="section-heading">
+        <p class="eyebrow">01 / About</p>
+        <h2>Turning questions into <span>useful work.</span></h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>I hold a B.Sc. in Computer Science and work across data analysis, machine learning, AI and software development.</p>
+          <p>I like starting from a real problem: detecting missing safety gear, estimating loan default risk or making sense of spending. Then I build a working project around it.</p>
+          <p>My goal is a role where I can turn data into decisions and ideas into useful software.</p>
+        </div>
+        <dl id="stats" class="stats-grid"></dl>
+      </div>
+    </section>
+
+    <section id="skills" class="page-section content-width">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Toolkit</p>
+        <h2>Technical <span>skills.</span></h2>
+      </div>
+      <div id="skillTabs" class="filter-tabs" aria-label="Skill categories"></div>
+      <ul id="skillList" class="skill-grid"></ul>
+    </section>
+
+    <section id="projects" class="page-section content-width">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Selected work</p>
+        <h2>Projects built around <span>real problems.</span></h2>
+      </div>
+      <div class="featured-carousel" aria-label="Featured projects" aria-roledescription="carousel">
+        <div id="featuredStage" class="featured-stage" tabindex="0" aria-label="Featured project slides. Use arrow keys to browse.">
+          <div id="featuredTrack" class="featured-track"></div>
+        </div>
+        <div class="carousel-controls">
+          <button id="featuredPrev" class="carousel-arrow" type="button" aria-label="Previous featured project">←</button>
+          <div id="featuredDots" class="carousel-dots" role="group" aria-label="Choose a featured project"></div>
+          <button id="featuredNext" class="carousel-arrow" type="button" aria-label="Next featured project">→</button>
+        </div>
+        <p id="featuredStatus" class="visually-hidden" aria-live="polite"></p>
+      </div>
+
+      <div class="project-library">
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow">The full collection</p>
+            <h3>All projects</h3>
+          </div>
+          <div id="filters" class="filter-tabs" aria-label="Filter projects"></div>
+        </div>
+        <div id="projectList" class="project-grid"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="page-section content-width">
+      <div class="section-heading">
+        <p class="eyebrow">04 / Background</p>
+        <h2>Experience &amp; <span>education.</span></h2>
+      </div>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <p class="eyebrow">2022–2026</p>
+          <h3>B.Sc. Computer Science</h3>
+          <p>Topfaith University, Nigeria</p>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <p class="eyebrow">2025</p>
+          <h3>SIWES Trainee, NCAIR (NITDA)</h3>
+          <p>Data handling support, project documentation and basic application support.</p>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <h3>Training at NCAIR (NITDA)</h3>
+          <p>Python Programming, Data Science and UI/UX Design.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="certs" class="page-section content-width">
+      <div class="section-heading">
+        <p class="eyebrow">05 / Learning</p>
+        <h2>Certifications.</h2>
+      </div>
+      <div id="certGrid" class="certificate-grid"></div>
+    </section>
+
+    <section id="contact" class="page-section contact-section content-width">
+      <div class="contact-heading">
+        <p class="eyebrow">06 / Contact</p>
+        <h2>Let’s <span>Talk.</span></h2>
+        <p>Have a role or project in mind? Send me a message.</p>
+      </div>
+      <div id="contactCards" class="contact-grid"></div>
+      <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+      <div class="contact-form-layout">
+        <div>
+          <p class="eyebrow">Send a message</p>
+          <h3>Let’s connect.</h3>
+        </div>
+        <form id="form" action="https://formspree.io/f/xwlbznnd" method="POST" novalidate>
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Subject<input name="subject" required></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <button class="button button-primary" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer content-width">
+    <p><strong>Godswill James</strong><br>Turning data and ideas into practical solutions.</p>
+    <div class="footer-links">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a data-link="linkedin">LinkedIn</a><a data-link="github">GitHub</a>
+    </div>
+    <p>© <span id="year"></span> Godswill Anietie James</p>
+  </footer>
+
+  <aside class="social-links" aria-label="Social links">
+    <a data-link="github" aria-label="GitHub">GH</a>
+    <a data-link="linkedin" aria-label="LinkedIn">in</a>
+    <a data-link="email" aria-label="Email">@</a>
+  </aside>
+  <a id="top" href="#home" aria-label="Back to top">↑</a>
+
+  <dialog id="modal" aria-labelledby="mTitle">
+    <div id="mBody"></div>
+    <button class="button button-primary" id="close" type="button">Close</button>
+  </dialog>
+
+  <script src="Js/data.js"></script>
+  <script src="Js/script.js"></script>
+</body>
+</html>
